@@ -1,0 +1,157 @@
+// ============================================
+// COMPONENTE: Catalog (Veterinaria)
+// ============================================
+
+import React, { useState, useMemo } from 'react';
+import { Item, Category, SortOption } from '../types';
+import { items as initialItems } from '../data/items';
+import { useDebounce } from '../hooks/useDebounce';
+import { SearchBar } from './SearchBar';
+import { FilterPanel } from './FilterPanel';
+import { SortSelector } from './SortSelector';
+import { ItemList } from './ItemList';
+
+export const Catalog: React.FC = () => {
+  // ============================================
+  // ESTADOS
+  // ============================================
+
+  const [items, setItems] = useState<Item[]>(initialItems);
+
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const [searchTerm, setSearchTerm] = useState<string>('');
+  const [selectedCategory, setSelectedCategory] = useState<Category>('all');
+  const [showOnlyAvailable, setShowOnlyAvailable] = useState<boolean>(false);
+  const [sortBy, setSortBy] = useState<SortOption>('name-asc');
+
+  const debouncedSearchTerm = useDebounce(searchTerm, 300);
+
+  // ============================================
+  // PROCESAMIENTO DE DATOS
+  // ============================================
+
+  const processedItems = useMemo(() => {
+    let result = [...items];
+
+    // 🔍 BÚSQUEDA
+    if (debouncedSearchTerm) {
+      const term = debouncedSearchTerm.toLowerCase();
+
+      result = result.filter((item) =>
+        item.name.toLowerCase().includes(term) ||
+        item.especie.toLowerCase().includes(term) ||
+        item.raza.toLowerCase().includes(term)
+      );
+    }
+
+    // 🐶 FILTRO POR CATEGORÍA
+    if (selectedCategory !== 'all') {
+      result = result.filter((item) => item.category === selectedCategory);
+    }
+
+    // 🟢 SOLO DISPONIBLES
+    if (showOnlyAvailable) {
+      result = result.filter((item) => item.isAvailable);
+    }
+
+    // 🔄 ORDENAMIENTO
+    switch (sortBy) {
+      case 'name-asc':
+        result.sort((a, b) => a.name.localeCompare(b.name));
+        break;
+
+      case 'name-desc':
+        result.sort((a, b) => b.name.localeCompare(a.name));
+        break;
+
+      case 'price-asc':
+        result.sort((a, b) => a.price - b.price);
+        break;
+
+      case 'price-desc':
+        result.sort((a, b) => b.price - a.price);
+        break;
+
+      case 'rating':
+        result.sort((a, b) => b.rating - a.rating);
+        break;
+    }
+
+    return result;
+  }, [items, debouncedSearchTerm, selectedCategory, showOnlyAvailable, sortBy]);
+
+  // ============================================
+  // HANDLERS
+  // ============================================
+
+  const handleDelete = (id: number): void => {
+    if (window.confirm('¿Eliminar esta mascota?')) {
+      setItems((prev) => prev.filter((item) => item.id !== id));
+    }
+  };
+
+  const handleView = (id: number): void => {
+    const item = items.find((i) => i.id === id);
+    if (item) {
+      alert(`🐾 ${item.name} - ${item.especie} (${item.raza})`);
+    }
+  };
+
+  const clearFilters = (): void => {
+    setSearchTerm('');
+    setSelectedCategory('all');
+    setShowOnlyAvailable(false);
+    setSortBy('name-asc');
+  };
+
+  // ============================================
+  // RENDER
+  // ============================================
+
+  return (
+    <div className="catalog">
+      <header className="catalog-header">
+        <h1>🐾 Catálogo de Mascotas</h1>
+      </header>
+
+      <SearchBar
+        value={searchTerm}
+        onChange={setSearchTerm}
+        placeholder="Buscar mascotas..."
+      />
+
+      <div className="controls">
+        <FilterPanel
+          selectedCategory={selectedCategory}
+          onCategoryChange={setSelectedCategory}
+          showOnlyAvailable={showOnlyAvailable}
+          onAvailableChange={setShowOnlyAvailable}
+          onClearFilters={clearFilters}
+        />
+
+        <SortSelector
+          value={sortBy}
+          onChange={setSortBy}
+        />
+      </div>
+
+      <p className="results-count">
+        Mostrando {processedItems.length} de {items.length} mascotas
+        {debouncedSearchTerm && ` para "${debouncedSearchTerm}"`}
+      </p>
+
+      <ItemList
+        items={processedItems}
+        isLoading={isLoading}
+        error={error}
+        onDelete={handleDelete}
+        onView={handleView}
+        onClearFilters={clearFilters}
+      />
+    </div>
+  );
+};
+
+export default Catalog;
