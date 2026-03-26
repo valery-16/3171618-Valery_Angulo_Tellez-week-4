@@ -1,146 +1,94 @@
-# Proyecto Semana 04: Catálogo Interactivo con Filtros y Búsqueda
+# Catálogo Interactivo - Veterinaria
 
-## 🎯 Objetivo
+## Descripción
 
-Crear un catálogo interactivo que implemente renderizado condicional, listas con keys, filtrado, ordenamiento y búsqueda en tiempo real.
+Este proyecto consiste en el desarrollo de un catálogo interactivo adaptado al dominio de una veterinaria. La aplicación permite visualizar mascotas registradas junto con sus características principales, así como realizar búsquedas, aplicar filtros y ordenar los resultados de manera dinámica.
 
----
-
-## 🏛️ Tu Dominio Asignado
-
-**Dominio**: _El instructor te asignará tu dominio único_
-
-### Ejemplos de Adaptación
-
-| Dominio          | Entidad Principal | Propiedades                                    |
-| ---------------- | ----------------- | ---------------------------------------------- |
-| 📖 Biblioteca    | Libro             | título, autor, género, año, disponible         |
-| 💊 Farmacia      | Medicamento       | nombre, laboratorio, categoría, precio, receta |
-| 🏋️ Gimnasio      | Clase             | nombre, instructor, horario, nivel, cupos      |
-| 🍽️ Restaurante   | Platillo          | nombre, categoría, precio, vegetariano, tiempo |
-| 🏥 Hospital      | Doctor            | nombre, especialidad, turno, disponible        |
-| 🚗 Concesionario | Vehículo          | marca, modelo, año, precio, tipo               |
+El objetivo es aplicar conceptos fundamentales de React utilizando TypeScript, manteniendo una estructura organizada y buenas prácticas de desarrollo.
 
 ---
 
-## ✅ Requisitos Funcionales
+## Objetivo del Proyecto
 
-### 1. Renderizado Condicional
+Implementar las siguientes funcionalidades:
 
-- [ ] Mostrar estado de carga (loading)
-- [ ] Mostrar mensaje de error si hay problemas
-- [ ] Mostrar estado vacío si no hay datos
-- [ ] Mostrar contador de resultados
-- [ ] Badges/etiquetas condicionales (ej: "Disponible", "Agotado")
-
-### 2. Listas con Keys
-
-- [ ] Renderizar lista de elementos con `.map()`
-- [ ] Usar `id` único como key (no index)
-- [ ] Extraer componente de tarjeta/ítem
-- [ ] Manejar acciones por ítem (ver detalles, eliminar)
-
-### 3. Filtrado
-
-- [ ] Filtro por categoría/tipo
-- [ ] Filtro booleano (ej: solo disponibles)
-- [ ] Filtro por rango (ej: precio mínimo/máximo)
-- [ ] Botón para limpiar filtros
-
-### 4. Ordenamiento
-
-- [ ] Selector de criterio de orden
-- [ ] Al menos 3 opciones de orden
-- [ ] Orden ascendente/descendente
-- [ ] No mutar array original
-
-### 5. Búsqueda
-
-- [ ] Input de búsqueda en tiempo real
-- [ ] Búsqueda case-insensitive
-- [ ] Búsqueda en múltiples campos
-- [ ] Botón para limpiar búsqueda
+* Renderizado condicional
+* Manejo de listas con keys únicas
+* Filtrado de datos
+* Ordenamiento sin mutación
+* Búsqueda en tiempo real
 
 ---
 
-## 📂 Estructura del Proyecto
+## Dominio: Veterinaria
 
-```
-proyecto-catalogo/
-├── src/
-│   ├── components/
-│   │   ├── Catalog.tsx           # Componente principal
-│   │   ├── ItemCard.tsx          # Tarjeta de elemento
-│   │   ├── ItemList.tsx          # Lista de elementos
-│   │   ├── SearchBar.tsx         # Barra de búsqueda
-│   │   ├── FilterPanel.tsx       # Panel de filtros
-│   │   ├── SortSelector.tsx      # Selector de orden
-│   │   ├── EmptyState.tsx        # Estado vacío
-│   │   └── LoadingSpinner.tsx    # Indicador de carga
-│   ├── types/
-│   │   └── index.ts              # Interfaces y tipos
-│   ├── data/
-│   │   └── items.ts              # Datos mock
-│   ├── hooks/
-│   │   └── useDebounce.ts        # Hook de debounce
-│   ├── App.tsx
-│   └── main.tsx
-├── package.json
-└── README.md
-```
+### Entidad Principal: Mascota
+
+Cada elemento del catálogo representa una mascota con la siguiente información:
+
+* Nombre
+* Especie (Perro, Gato, Ave)
+* Raza
+* Edad
+* Peso
+* Estado de salud (rating)
+* Disponibilidad
 
 ---
 
-## 🛠️ Tecnologías
+## Funcionalidades
 
-- React 18+
-- TypeScript
-- Vite
-- CSS (o Tailwind opcional)
+### Búsqueda
 
----
-
-## 📋 Criterios de Evaluación
-
-| Criterio                                | Puntos |
-| --------------------------------------- | ------ |
-| Renderizado condicional correcto        | 15%    |
-| Keys únicas y extracción de componentes | 15%    |
-| Filtrado funcional                      | 20%    |
-| Ordenamiento sin mutación               | 15%    |
-| Búsqueda en tiempo real                 | 15%    |
-| Adaptación al dominio                   | 10%    |
-| Calidad del código                      | 10%    |
+* Búsqueda en tiempo real
+* No sensible a mayúsculas/minúsculas
+* Búsqueda en múltiples campos (nombre, especie y raza)
+* Opción para limpiar la búsqueda
 
 ---
 
-## 🚀 Cómo Empezar
+### Filtros
 
-1. Copia la carpeta `starter/` a tu workspace
-2. Instala dependencias: `pnpm install`
-3. Inicia el servidor: `pnpm dev`
-4. Adapta los tipos e interfaces a tu dominio
-5. Implementa cada TODO siguiendo los comentarios
+* Filtro por especie
+* Filtro por disponibilidad
+* Botón para limpiar filtros
 
 ---
 
-## 📝 Entregables
+### Ordenamiento
 
-1. Código fuente completo
-2. README.md con:
-   - Descripción de tu dominio
-   - Capturas de pantalla
-   - Instrucciones de ejecución
-3. Sin errores en consola
-4. Tipado completo (sin `any`)
+* Nombre (ascendente y descendente)
+* Peso (menor a mayor y mayor a menor)
+* Estado de salud (rating)
 
 ---
 
-## ⏱️ Tiempo Estimado
+### Renderizado de Lista
 
-- **Desarrollo**: 2-2.5 horas
-- **Revisión y mejoras**: 30 minutos
+* Uso de `.map()` para renderizar elementos
+* Uso de `id` como key única
+* Componente separado para cada ítem (ItemCard)
 
 ---
 
-_¡Buena suerte! Recuerda adaptar todos los nombres, textos y lógica a tu dominio asignado._
+### Renderizado Condicional
+
+* Estado de carga
+* Manejo de errores
+* Estado vacío cuando no hay resultados
+* Indicadores de disponibilidad
+
+---
+
+## Tecnologías Utilizadas
+
+* React 18
+* TypeScript
+* Vite
+* CSS
+
+## Autor 
+
+Valery Angulo Tellez
+
+Proyecto desarrollado como parte de la Semana 04.
